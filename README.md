@@ -25,11 +25,17 @@ out matching the others.
 |---|---|
 | Formatting | `gofmt -s -l .` must print nothing |
 | Vet | `go vet ./...` |
-| Lint | `revive@v1.17.1` with `.revive.toml` |
+| Lint | `revive@v1.17.1` with `.revive.toml`, in two passes |
 | Static analysis | `staticcheck@2026.2.2` |
 | Vulnerabilities | `govulncheck@latest`, which covers the standard library too |
 | Build | `go build ./...` |
 | Tests | `go test -race ./...` |
+
+revive type-checks each directory as one package. Where `package x` and
+`package x_test` share a directory, it checks only one of them, picked at
+random, so rules that need types such as `unhandled-error` miss findings in
+the other. `scripts/lint.sh` therefore lints the external test files in a
+second pass, and the first pass excludes them. CI passes it the pinned revive.
 
 revive and staticcheck are pinned, so a new release cannot fail a build that
 changed nothing. govulncheck is not pinned, because its verdict follows the
@@ -52,7 +58,7 @@ Run them under the same toolchain as CI:
 export GOTOOLCHAIN=go1.26.11
 "$(go env GOROOT)/bin/gofmt" -s -l .
 go vet ./...
-go run github.com/mgechev/revive@v1.17.1 -set_exit_status -config .revive.toml ./...
+scripts/lint.sh github.com/mgechev/revive@v1.17.1
 go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...
 go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 go build ./...
