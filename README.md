@@ -19,7 +19,7 @@ out matching the others.
 ## What every pull request runs
 
 `.github/workflows/ci.yml`, under the Go version that `go.mod` names
-(`go 1.26.0`, `toolchain go1.26.11`):
+(`go 1.26.0`, `toolchain go1.26.12`):
 
 | Gate | Command |
 |---|---|
@@ -55,7 +55,7 @@ the cooldown, and `github.com/mtgban/*` modules are proposed without waiting.
 Run them under the same toolchain as CI:
 
 ```bash
-export GOTOOLCHAIN=go1.26.11
+export GOTOOLCHAIN=go1.26.12
 "$(go env GOROOT)/bin/gofmt" -s -l .
 go vet ./...
 scripts/lint.sh github.com/mgechev/revive@v1.17.1
