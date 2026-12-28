@@ -38,7 +38,8 @@ jobs:
       - name: go vet ./...
         run: go vet ./...
 
-      # Two passes, so external test packages are not linted without types.
+      # Two passes, so a package and its external tests are not type-checked
+      # as one; the script says what the second still misses.
       - name: Lint
         run: scripts/lint.sh github.com/mgechev/revive@v1.17.1
 
